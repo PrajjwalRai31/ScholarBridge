@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — ScholarBridge</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard">
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">Scholar<span>Bridge</span></a>
+      <ul class="nav-links"></ul>
+      <div class="nav-actions"></div>
+      <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="dash-shell">
+    <aside class="dash-side">
+      <div class="dash-profile">
+        <div class="dash-avatar" id="side-avatar">U</div>
+        <div>
+          <div class="name" id="side-name"></div>
+          <div class="role" id="side-role"></div>
+        </div>
+      </div>
+      <ul class="dash-nav">
+        <li><a href="dashboard.html" class="active">Overview</a></li>
+        <li><a href="scholarships.html">All scholarships &amp; filters</a></li>
+        <li><a href="#applications">My applications</a></li>
+        <li><a href="#documents">Documents</a></li>
+        <li><a href="onboarding.html?edit=1">Edit preferences</a></li>
+        <li><a href="#" id="side-logout">Log out</a></li>
+      </ul>
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-welcome">
+        <h1>Namaste, <span id="dash-name"></span> 🙏</h1>
+        <p>These scholarships are picked for your state, type and field. Nothing to filter.</p>
+        <div class="chip-row" id="dash-chips"></div>
+        <a href="onboarding.html?edit=1" class="edit-link">Change state, type or field →</a>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-tag">Matches for you</div><div class="stat-value" id="stat-matches">0</div></div>
+        <div class="stat-box"><div class="stat-tag">Saved</div><div class="stat-value" id="stat-saved">0</div></div>
+        <div class="stat-box"><div class="stat-tag">In progress</div><div class="stat-value" id="stat-progress">0</div></div>
+        <div class="stat-box"><div class="stat-tag">Submitted</div><div class="stat-value" id="stat-submitted">0</div></div>
+      </div>
+
+      <div class="dash-grid">
+        <div>
+          <div class="panel">
+            <h3>Recommended for you</h3>
+            <div class="tabs" id="rec-tabs"></div>
+            <div class="card-grid two" id="rec-grid"></div>
+            <div class="center"><button type="button" class="btn btn-outline btn-small" id="rec-more">Show more</button></div>
+            <p id="others-note" class="others-note" style="display:none;"></p>
+          </div>
+
+          <div class="panel" id="applications">
+            <h3>My applications</h3>
+            <ul class="status-list" id="track-list"></ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel" id="documents">
+            <h3>Documents checklist</h3>
+            <p class="small-p" id="docs-count"></p>
+            <div class="progress-bar"><span id="docs-bar" style="width:0"></span></div>
+            <ul class="status-list docs" id="docs-list"></ul>
+            <p class="small-p">Tick what you already have — most applications ask for these.</p>
+          </div>
+          <div class="panel" id="portal-card"></div>
+        </div>
+      </div>
+      <p class="verify-note">Amounts, income limits and dates change every year. Always confirm on the official portal before applying.</p>
+    </main>
+  </div>
+
+  <script type="module" src="js/firebase.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
