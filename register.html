@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in or register — ScholarBridge</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="auth">
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">Scholar<span>Bridge</span></a>
+      <ul class="nav-links"></ul>
+      <div class="nav-actions"></div>
+      <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="auth-wrap">
+    <div class="auth-side">
+      <h2>Every scholarship you qualify for, in one place.</h2>
+      <p>Log in once, tell us your state, the type of scholarship you want and your field — and your dashboard shows only what fits you. No endless filtering.</p>
+      <ul class="auth-points">
+        <li>Central, State and Private schemes in one list</li>
+        <li>Only scholarships you are eligible for</li>
+        <li>Track applications and documents</li>
+      </ul>
+    </div>
+
+    <div class="auth-form-side">
+      <div class="auth-box">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tab-login" onclick="showAuthTab('login')">Log in</button>
+          <button type="button" class="auth-tab" id="tab-register" onclick="showAuthTab('register')">Register</button>
+        </div>
+
+        <div id="auth-message" class="form-success" style="display:none;" role="status"></div>
+
+        <form id="login-form" onsubmit="handleLoginSubmit(event)" novalidate>
+          <div class="form-group">
+            <label for="login-email">Email address</label>
+            <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email">
+            <div class="field-error">Please enter a valid email address.</div>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password">
+            <div class="field-error">Please enter your password.</div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Log in</button>
+          <p class="auth-foot-note">New here? <a href="#" onclick="showAuthTab('register'); return false;" class="link-accent">Create an account</a></p>
+        </form>
+
+        <form id="register-form" onsubmit="handleRegisterSubmit(event)" style="display:none;" novalidate>
+          <div class="form-group">
+            <label for="reg-name">Full name</label>
+            <input type="text" id="reg-name" placeholder="Your full name" autocomplete="name">
+            <div class="field-error">Please enter your full name.</div>
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email address</label>
+            <input type="email" id="reg-email" placeholder="you@example.com" autocomplete="email">
+            <div class="field-error">Please enter a valid email address.</div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-password">Password</label>
+              <input type="password" id="reg-password" placeholder="Min. 6 characters" autocomplete="new-password">
+              <div class="field-error">Password must be at least 6 characters.</div>
+            </div>
+            <div class="form-group">
+              <label for="reg-password2">Confirm password</label>
+              <input type="password" id="reg-password2" placeholder="Repeat password" autocomplete="new-password">
+              <div class="field-error">Passwords do not match.</div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Create account</button>
+          <p class="auth-foot-note">Next, we’ll ask your state, scholarship type and field. Already registered? <a href="#" onclick="showAuthTab('login'); return false;" class="link-accent">Log in</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/firebase.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
