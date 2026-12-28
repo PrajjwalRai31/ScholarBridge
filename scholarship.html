@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scholarships — ScholarBridge</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="scholarships">
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">Scholar<span>Bridge</span></a>
+      <ul class="nav-links"></ul>
+      <div class="nav-actions"></div>
+      <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="page-head">
+      <h1>All scholarships</h1>
+      <p>Your dashboard already shows what fits you best. Use search and filters here to explore everything else — Central, State and Private.</p>
+    </div>
+
+    <div class="match-shell">
+      <aside class="filter-panel">
+        <h3>Filters</h3>
+
+        <div class="filter-group">
+          <label class="filter-option switch"><input type="checkbox" id="only-eligible" data-group="x" checked> <b>Only scholarships I’m eligible for</b></label>
+        </div>
+
+        <div class="filter-group">
+          <h4>Scholarship type</h4>
+          <label class="filter-option"><input type="checkbox" data-group="type" value="central"> Central Govt.</label>
+          <label class="filter-option"><input type="checkbox" data-group="type" value="state"> State Govt.</label>
+          <label class="filter-option"><input type="checkbox" data-group="type" value="private"> Private / Foundation</label>
+        </div>
+
+        <div class="filter-group">
+          <h4>State</h4>
+          <div class="form-group" style="margin:0"><select id="filter-state"></select></div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Field</h4>
+          <label class="filter-option"><input type="checkbox" data-group="field" value="stem"> Engineering, Tech &amp; Science</label>
+          <label class="filter-option"><input type="checkbox" data-group="field" value="health"> Medical &amp; Health</label>
+          <label class="filter-option"><input type="checkbox" data-group="field" value="business"> Commerce &amp; Management</label>
+          <label class="filter-option"><input type="checkbox" data-group="field" value="arts"> Arts, Humanities &amp; Law</label>
+          <label class="filter-option"><input type="checkbox" data-group="field" value="agri"> Agriculture</label>
+        </div>
+
+        <div class="filter-group">
+          <h4>Education level</h4>
+          <label class="filter-option"><input type="checkbox" data-group="level" value="class10"> Class 10</label>
+          <label class="filter-option"><input type="checkbox" data-group="level" value="class12"> Class 11–12</label>
+          <label class="filter-option"><input type="checkbox" data-group="level" value="undergraduate"> Undergraduate</label>
+          <label class="filter-option"><input type="checkbox" data-group="level" value="postgraduate"> Postgraduate</label>
+          <label class="filter-option"><input type="checkbox" data-group="level" value="phd"> PhD / Research</label>
+        </div>
+
+        <div class="filter-group">
+          <h4>Special eligibility</h4>
+          <label class="filter-option"><input type="checkbox" data-group="tag" value="women"> Girl students</label>
+          <label class="filter-option"><input type="checkbox" data-group="tag" value="reserved"> SC / ST / OBC</label>
+          <label class="filter-option"><input type="checkbox" data-group="tag" value="minority"> Minority communities</label>
+          <label class="filter-option"><input type="checkbox" data-group="tag" value="pwd"> Persons with disability</label>
+          <label class="filter-option"><input type="checkbox" data-group="tag" value="income"> Family income up to ₹8 lakh</label>
+        </div>
+
+        <button type="button" class="btn btn-outline btn-small btn-block" id="clear-filters">Reset filters</button>
+      </aside>
+
+      <section>
+        <div class="match-results-head">
+          <p class="results-count"><strong id="results-count-num">0</strong> scholarships found</p>
+          <input type="search" id="search-box" class="search-box" placeholder="Search by name or provider…" aria-label="Search scholarships">
+        </div>
+        <div class="match-grid" id="match-grid"></div>
+        <div class="no-results" id="no-results">
+          <h3>No scholarships match these filters</h3>
+          <p>Try removing a filter, switching off “Only scholarships I’m eligible for”, or choosing “All states”.</p>
+        </div>
+        <p class="verify-note">Amounts, income limits and dates change every year. Always confirm on the official portal before applying.</p>
+      </section>
+    </div>
+  </div>
+
+  <script type="module" src="js/firebase.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
