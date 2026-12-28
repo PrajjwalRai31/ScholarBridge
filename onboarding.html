@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Set up your profile — ScholarBridge</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="onboarding">
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">Scholar<span>Bridge</span></a>
+      <ul class="nav-links"></ul>
+      <div class="nav-actions"></div>
+      <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main class="ob-wrap">
+    <div class="ob-card">
+      <p class="ob-hello">Namaste, <b id="ob-name"></b> 🙏</p>
+      <div class="ob-progress-track"><span id="ob-progress"></span></div>
+      <p class="ob-step" id="ob-step-label"></p>
+      <h1 id="ob-title"></h1>
+      <p id="ob-sub" class="ob-sub"></p>
+      <div id="ob-body"></div>
+      <div id="ob-error" class="form-error" style="display:none;" role="alert"></div>
+      <div class="ob-actions">
+        <button type="button" class="btn btn-outline" id="ob-back">← Back</button>
+        <button type="button" class="btn btn-primary" id="ob-next">Next →</button>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/firebase.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
